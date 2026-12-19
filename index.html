@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+<meta name="theme-color" content="#0b1422">
+
+<title>PULKOVO RADAR — Табло рейсов</title>
+
+<style>
+
+:root{
+
+  color-scheme:dark;
+
+  --bg:#091321;
+
+  --panel:#111f31;
+
+  --panel2:#17283d;
+
+  --line:#263a51;
+
+  --text:#edf5ff;
+
+  --muted:#91a5bd;
+
+  --blue:#54c7ff;
+
+  --green:#42d6a0;
+
+  --amber:#ffc56b;
+
+}
+
+*{box-sizing:border-box}
+
+body{
+
+  margin:0;
+
+  min-height:100vh;
+
+  background:
+
+    radial-gradient(ellipse at 50% -20%,#193956 0%,transparent 55%),
+
+    var(--bg);
+
+  color:var(--text);
+
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+}
+
+button,input{font:inherit}
+
+.app{width:min(1100px,100%);margin:auto;padding:22px 18px 40px}
+
+header{
+
+  display:flex;align-items:center;justify-content:space-between;
+
+  padding:8px 0 24px;border-bottom:1px solid var(--line);
+
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+
+.logo{
+
+  width:43px;height:43px;border-radius:14px;
+
+  display:grid;place-items:center;
+
+  color:var(--blue);font-size:23px;
+
+  background:#15334b;border:1px solid #28516e;
+
+}
+
+.brand-name{font-size:17px;font-weight:850;letter-spacing:2px}
+
+.brand-sub{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+
+.airport{
+
+  border:1px solid #31516c;border-radius:10px;
+
+  padding:8px 12px;color:var(--blue);
+
+  font-weight:800;letter-spacing:2px;
+
+}
+
+.intro{padding:30px 0 22px}
+
+.eyebrow{font-size:11px;color:var(--blue);letter-spacing:2px;font-weight:800}
+
+h1{font-size:clamp(27px,5vw,39px);margin:9px 0 8px;letter-spacing:-1px}
+
+.subtitle{color:var(--muted);font-size:14px}
+
+.tabs{
+
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;
+
+  background:#0d1b2b;padding:6px;border:1px solid var(--line);
+
+  border-radius:15px;margin:12px 0 17px;
+
+}
+
+.tab{
+
+  border:0;border-radius:11px;padding:14px 8px;
+
+  color:var(--muted);background:transparent;font-weight:750;
+
+  cursor:pointer;transition:.2s;
+
+}
+
+.tab.active{background:#1b3c56;color:#fff;box-shadow:inset 0 0 0 1px #32617e}
+
+.controls{
+
+  display:grid;grid-template-columns:minmax(0,1fr) 175px;
+
+  gap:10px;margin-bottom:12px;
+
+}
+
+.field{
+
+  min-width:0;background:var(--panel);border:1px solid var(--line);
+
+  border-radius:12px;padding:0 13px;display:flex;align-items:center;gap:9px;
+
+}
+
+.field span{color:var(--muted)}
+
+input{
+
+  width:100%;min-width:0;background:transparent;border:0;outline:0;
+
+  color:var(--text);padding:14px 0;
+
+}
+
+input::placeholder{color:#71869e}
+
+input[type=date]{color-scheme:dark}
+
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 18px}
+
+.source{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
+
+.dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px #ffc56b66}
+
+.refresh{
+
+  border:1px solid #31516c;background:#142b40;color:var(--blue);
+
+  padding:10px 14px;border-radius:11px;font-weight:700;cursor:pointer;
+
+}
+
+.refresh:active,.tab:active{transform:scale(.98)}
+
+.board{
+
+  border:1px solid var(--line);border-radius:17px;
+
+  background:linear-gradient(145deg,#142438,#101c2c);
+
+  overflow:hidden;min-height:290px;
+
+}
+
+.board-head{
+
+  display:flex;justify-content:space-between;align-items:center;
+
+  padding:17px 18px;border-bottom:1px solid var(--line);
+
+  font-size:13px;font-weight:800;letter-spacing:.5px;
+
+}
+
+.board-head small{color:var(--muted);font-weight:500;letter-spacing:0}
+
+.empty{
+
+  min-height:245px;display:flex;flex-direction:column;
+
+  align-items:center;justify-content:center;text-align:center;padding:30px 20px;
+
+}
+
+.empty-icon{
+
+  width:62px;height:62px;border-radius:20px;
+
+  display:grid;place-items:center;background:#18344c;
+
+  border:1px solid #2b506c;color:var(--blue);font-size:28px;margin-bottom:17px;
+
+}
+
+.empty h2{font-size:18px;margin:0 0 9px}
+
+.empty p{max-width:390px;color:var(--muted);font-size:13px;line-height:1.6;margin:0}
+
+.footer{
+
+  display:flex;justify-content:space-between;gap:12px;
+
+  color:#71869e;font-size:11px;padding:20px 2px;
+
+}
+
+@media(max-width:520px){
+
+  .app{padding:15px 13px 28px}
+
+  header{padding-bottom:18px}
+
+  .brand-name{font-size:15px}
+
+  .intro{padding-top:25px}
+
+  .controls{grid-template-columns:1fr}
+
+  .toolbar{align-items:flex-start}
+
+  .source{max-width:190px;line-height:1.4}
+
+  .refresh{white-space:nowrap}
+
+  .footer{flex-direction:column}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+  <header>
+
+    <div class="brand">
+
+      <div class="logo">✈</div>
+
+      <div>
+
+        <div class="brand-name">PULKOVO RADAR</div>
+
+        <div class="brand-sub">FLIGHT INFORMATION</div>
+
+      </div>
+
+    </div>
+
+    <div class="airport">LED</div>
+
+  </header>
+
+  <section class="intro">
+
+    <div class="eyebrow">АЭРОПОРТ ПУЛКОВО · LED</div>
+
+    <h1>Табло рейсов</h1>
+
+    <div class="subtitle">Информация о прилётах и вылетах</div>
+
+  </section>
+
+  <nav class="tabs">
+
+    <button class="tab active" id="arrivals" onclick="setType('arrivals')">↓ Прилёты</button>
+
+    <button class="tab" id="departures" onclick="setType('departures')">↑ Вылеты</button>
+
+  </nav>
+
+  <div class="controls">
+
+    <label class="field">
+
+      <span>⌕</span>
+
+      <input id="search" type="search" placeholder="Номер рейса или город" autocomplete="off">
+
+    </label>
+
+    <label class="field">
+
+      <span>▦</span>
+
+      <input id="date" type="date">
+
+    </label>
+
+  </div>
+
+  <div class="toolbar">
+
+    <div class="source"><span class="dot"></span><span id="sourceStatus">Ожидание подключения источника данных</span></div>
+
+    <button class="refresh" onclick="refreshBoard()">↻ Обновить</button>
+
+  </div>
+
+  <main class="board">
+
+    <div class="board-head">
+
+      <span id="boardTitle">ПРИЛЁТЫ</span>
+
+      <small id="boardDate"></small>
+
+    </div>
+
+    <div class="empty">
+
+      <div class="empty-icon">✈</div>
+
+      <h2>Данные пока не подключены</h2>
+
+      <p>Здесь появятся реальные рейсы аэропорта Пулково после подключения источника расписания. Демонстрационные данные не используются.</p>
+
+    </div>
+
+  </main>
+
+  <footer class="footer">
+
+    <span>PULKOVO RADAR</span>
+
+    <span>Информационное табло · LED</span>
+
+  </footer>
+
+</div>
+
+<script>
+
+let currentType = "arrivals";
+
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+
+const localDate = [
+
+  today.getFullYear(),
+
+  String(today.getMonth()+1).padStart(2,"0"),
+
+  String(today.getDate()).padStart(2,"0")
+
+].join("-");
+
+dateInput.value = localDate;
+
+function setType(type){
+
+  currentType = type;
+
+  document.getElementById("arrivals").classList.toggle("active",type==="arrivals");
+
+  document.getElementById("departures").classList.toggle("active",type==="departures");
+
+  document.getElementById("boardTitle").textContent =
+
+    type==="arrivals" ? "ПРИЛЁТЫ" : "ВЫЛЕТЫ";
+
+}
+
+function updateDate(){
+
+  const value = dateInput.value;
+
+  if(!value){
+
+    document.getElementById("boardDate").textContent = "";
+
+    return;
+
+  }
+
+  const parts = value.split("-");
+
+  document.getElementById("boardDate").textContent =
+
+    parts[2]+"."+parts[1]+"."+parts[0];
+
+}
+
+function refreshBoard(){
+
+  const button = document.querySelector(".refresh");
+
+  button.textContent = "↻ Обновлено";
+
+  updateDate();
+
+  setTimeout(()=>button.textContent="↻ Обновить",1200);
+
+}
+
+dateInput.addEventListener("change",updateDate);
+
+updateDate();
+
+</script>
+
+</body>
+
+</html>
