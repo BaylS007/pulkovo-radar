@@ -1,431 +1,315 @@
 <!DOCTYPE html>
-
 <html lang="ru">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-<meta name="theme-color" content="#0b1422">
-
+<meta name="theme-color" content="#091321">
 <title>PULKOVO RADAR — Табло рейсов</title>
-
 <style>
-
 :root{
-
-  color-scheme:dark;
-
-  --bg:#091321;
-
-  --panel:#111f31;
-
-  --panel2:#17283d;
-
-  --line:#263a51;
-
-  --text:#edf5ff;
-
-  --muted:#91a5bd;
-
-  --blue:#54c7ff;
-
-  --green:#42d6a0;
-
-  --amber:#ffc56b;
-
+ color-scheme:dark;--bg:#091321;--panel:#111f31;--panel2:#17283d;
+ --line:#263a51;--text:#edf5ff;--muted:#91a5bd;--blue:#54c7ff;
+ --green:#42d6a0;--amber:#ffc56b;--red:#ff727c;
 }
-
 *{box-sizing:border-box}
-
 body{
-
-  margin:0;
-
-  min-height:100vh;
-
-  background:
-
-    radial-gradient(ellipse at 50% -20%,#193956 0%,transparent 55%),
-
-    var(--bg);
-
-  color:var(--text);
-
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-
+ margin:0;min-height:100vh;
+ background:radial-gradient(ellipse at 50% -20%,#193956 0%,transparent 55%),var(--bg);
+ color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 }
-
 button,input{font:inherit}
-
 .app{width:min(1100px,100%);margin:auto;padding:22px 18px 40px}
-
-header{
-
-  display:flex;align-items:center;justify-content:space-between;
-
-  padding:8px 0 24px;border-bottom:1px solid var(--line);
-
-}
-
+header{display:flex;align-items:center;justify-content:space-between;padding:8px 0 24px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:12px}
-
-.logo{
-
-  width:43px;height:43px;border-radius:14px;
-
-  display:grid;place-items:center;
-
-  color:var(--blue);font-size:23px;
-
-  background:#15334b;border:1px solid #28516e;
-
-}
-
+.logo{width:43px;height:43px;border-radius:14px;display:grid;place-items:center;color:var(--blue);font-size:23px;background:#15334b;border:1px solid #28516e}
 .brand-name{font-size:17px;font-weight:850;letter-spacing:2px}
-
 .brand-sub{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:4px}
-
-.airport{
-
-  border:1px solid #31516c;border-radius:10px;
-
-  padding:8px 12px;color:var(--blue);
-
-  font-weight:800;letter-spacing:2px;
-
-}
-
+.airport{border:1px solid #31516c;border-radius:10px;padding:8px 12px;color:var(--blue);font-weight:800;letter-spacing:2px}
 .intro{padding:30px 0 22px}
-
 .eyebrow{font-size:11px;color:var(--blue);letter-spacing:2px;font-weight:800}
-
 h1{font-size:clamp(27px,5vw,39px);margin:9px 0 8px;letter-spacing:-1px}
-
 .subtitle{color:var(--muted);font-size:14px}
-
-.tabs{
-
-  display:grid;grid-template-columns:1fr 1fr;gap:8px;
-
-  background:#0d1b2b;padding:6px;border:1px solid var(--line);
-
-  border-radius:15px;margin:12px 0 17px;
-
-}
-
-.tab{
-
-  border:0;border-radius:11px;padding:14px 8px;
-
-  color:var(--muted);background:transparent;font-weight:750;
-
-  cursor:pointer;transition:.2s;
-
-}
-
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#0d1b2b;padding:6px;border:1px solid var(--line);border-radius:15px;margin:12px 0 17px}
+.tab{border:0;border-radius:11px;padding:14px 8px;color:var(--muted);background:transparent;font-weight:750;cursor:pointer}
 .tab.active{background:#1b3c56;color:#fff;box-shadow:inset 0 0 0 1px #32617e}
-
-.controls{
-
-  display:grid;grid-template-columns:minmax(0,1fr) 175px;
-
-  gap:10px;margin-bottom:12px;
-
-}
-
-.field{
-
-  min-width:0;background:var(--panel);border:1px solid var(--line);
-
-  border-radius:12px;padding:0 13px;display:flex;align-items:center;gap:9px;
-
-}
-
+.controls{display:grid;grid-template-columns:minmax(0,1fr) 175px;gap:10px;margin-bottom:12px}
+.field{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 13px;display:flex;align-items:center;gap:9px}
 .field span{color:var(--muted)}
-
-input{
-
-  width:100%;min-width:0;background:transparent;border:0;outline:0;
-
-  color:var(--text);padding:14px 0;
-
-}
-
+input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:var(--text);padding:14px 0}
 input::placeholder{color:#71869e}
-
 input[type=date]{color-scheme:dark}
-
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:14px 0 18px}
-
 .source{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}
-
-.dot{width:7px;height:7px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px #ffc56b66}
-
-.refresh{
-
-  border:1px solid #31516c;background:#142b40;color:var(--blue);
-
-  padding:10px 14px;border-radius:11px;font-weight:700;cursor:pointer;
-
-}
-
-.refresh:active,.tab:active{transform:scale(.98)}
-
-.board{
-
-  border:1px solid var(--line);border-radius:17px;
-
-  background:linear-gradient(145deg,#142438,#101c2c);
-
-  overflow:hidden;min-height:290px;
-
-}
-
-.board-head{
-
-  display:flex;justify-content:space-between;align-items:center;
-
-  padding:17px 18px;border-bottom:1px solid var(--line);
-
-  font-size:13px;font-weight:800;letter-spacing:.5px;
-
-}
-
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px #42d6a066}
+.refresh{border:1px solid #31516c;background:#142b40;color:var(--blue);padding:10px 14px;border-radius:11px;font-weight:700;cursor:pointer}
+.refresh:disabled{opacity:.5}
+.board{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#142438,#101c2c);overflow:hidden;min-height:240px}
+.board-head{display:flex;justify-content:space-between;align-items:center;padding:17px 18px;border-bottom:1px solid var(--line);font-size:13px;font-weight:800;letter-spacing:.5px}
 .board-head small{color:var(--muted);font-weight:500;letter-spacing:0}
-
-.empty{
-
-  min-height:245px;display:flex;flex-direction:column;
-
-  align-items:center;justify-content:center;text-align:center;padding:30px 20px;
-
-}
-
-.empty-icon{
-
-  width:62px;height:62px;border-radius:20px;
-
-  display:grid;place-items:center;background:#18344c;
-
-  border:1px solid #2b506c;color:var(--blue);font-size:28px;margin-bottom:17px;
-
-}
-
+.flight{padding:16px 18px;border-bottom:1px solid var(--line)}
+.flight:last-child{border-bottom:0}
+.flight-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.flight-name{font-size:18px;font-weight:850;letter-spacing:.4px}
+.flight-city{font-size:14px;margin-top:5px}
+.flight-code{font-size:11px;color:var(--muted);margin-top:3px}
+.status{font-size:11px;font-weight:800;padding:6px 9px;border-radius:8px;white-space:nowrap;background:#26364a;color:#c5d5e7}
+.status.delayed{background:#49351e;color:var(--amber)}
+.status.landed{background:#153d35;color:var(--green)}
+.status.cancelled{background:#48252d;color:var(--red)}
+.flight-times{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:15px}
+.time-box{background:#0d1b2a;border:1px solid #20354b;border-radius:10px;padding:9px}
+.time-label{font-size:10px;color:var(--muted);margin-bottom:5px}
+.time-value{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.flight-extra{font-size:11px;color:var(--muted);margin-top:10px}
+.empty{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 20px}
+.empty-icon{width:62px;height:62px;border-radius:20px;display:grid;place-items:center;background:#18344c;border:1px solid #2b506c;color:var(--blue);font-size:28px;margin-bottom:17px}
 .empty h2{font-size:18px;margin:0 0 9px}
-
 .empty p{max-width:390px;color:var(--muted);font-size:13px;line-height:1.6;margin:0}
-
-.footer{
-
-  display:flex;justify-content:space-between;gap:12px;
-
-  color:#71869e;font-size:11px;padding:20px 2px;
-
-}
-
+.message{padding:28px 20px;text-align:center;color:var(--muted);font-size:13px;line-height:1.6}
+.footer{display:flex;justify-content:space-between;gap:12px;color:#71869e;font-size:11px;padding:20px 2px}
 @media(max-width:520px){
-
-  .app{padding:15px 13px 28px}
-
-  header{padding-bottom:18px}
-
-  .brand-name{font-size:15px}
-
-  .intro{padding-top:25px}
-
-  .controls{grid-template-columns:1fr}
-
-  .toolbar{align-items:flex-start}
-
-  .source{max-width:190px;line-height:1.4}
-
-  .refresh{white-space:nowrap}
-
-  .footer{flex-direction:column}
-
+ .app{padding:15px 13px 28px}
+ header{padding-bottom:18px}
+ .brand-name{font-size:15px}
+ .intro{padding-top:25px}
+ .controls{grid-template-columns:1fr}
+ .toolbar{align-items:flex-start}
+ .source{max-width:190px;line-height:1.4}
+ .refresh{white-space:nowrap}
+ .flight{padding:14px 12px}
+ .flight-times{gap:5px}
+ .time-box{padding:8px 6px}
+ .time-value{font-size:14px}
+ .time-label{font-size:9px}
+ .footer{flex-direction:column}
 }
-
 </style>
-
 </head>
-
 <body>
-
 <div class="app">
-
-  <header>
-
-    <div class="brand">
-
-      <div class="logo">✈</div>
-
-      <div>
-
-        <div class="brand-name">PULKOVO RADAR</div>
-
-        <div class="brand-sub">FLIGHT INFORMATION</div>
-
-      </div>
-
-    </div>
-
-    <div class="airport">LED</div>
-
-  </header>
-
-  <section class="intro">
-
-    <div class="eyebrow">АЭРОПОРТ ПУЛКОВО · LED</div>
-
-    <h1>Табло рейсов</h1>
-
-    <div class="subtitle">Информация о прилётах и вылетах</div>
-
-  </section>
-
-  <nav class="tabs">
-
-    <button class="tab active" id="arrivals" onclick="setType('arrivals')">↓ Прилёты</button>
-
-    <button class="tab" id="departures" onclick="setType('departures')">↑ Вылеты</button>
-
-  </nav>
-
-  <div class="controls">
-
-    <label class="field">
-
-      <span>⌕</span>
-
-      <input id="search" type="search" placeholder="Номер рейса или город" autocomplete="off">
-
-    </label>
-
-    <label class="field">
-
-      <span>▦</span>
-
-      <input id="date" type="date">
-
-    </label>
-
+<header>
+ <div class="brand">
+  <div class="logo">✈</div>
+  <div>
+   <div class="brand-name">PULKOVO RADAR</div>
+   <div class="brand-sub">FLIGHT INFORMATION</div>
   </div>
+ </div>
+ <div class="airport">LED</div>
+</header>
 
-  <div class="toolbar">
+<section class="intro">
+ <div class="eyebrow">АЭРОПОРТ ПУЛКОВО · LED</div>
+ <h1>Табло рейсов</h1>
+ <div class="subtitle">Информация о прилётах и вылетах</div>
+</section>
 
-    <div class="source"><span class="dot"></span><span id="sourceStatus">Ожидание подключения источника данных</span></div>
+<nav class="tabs">
+ <button class="tab active" id="arrivals" onclick="setType('arrival')">↓ Прилёты</button>
+ <button class="tab" id="departures" onclick="setType('departure')">↑ Вылеты</button>
+</nav>
 
-    <button class="refresh" onclick="refreshBoard()">↻ Обновить</button>
+<div class="controls">
+ <label class="field"><span>⌕</span><input id="search" type="search" placeholder="Номер рейса или город" autocomplete="off"></label>
+ <label class="field"><span>▦</span><input id="date" type="date"></label>
+</div>
 
-  </div>
+<div class="toolbar">
+ <div class="source"><span class="dot"></span><span id="sourceStatus">Подключение к табло...</span></div>
+ <button class="refresh" id="refresh" onclick="loadFlights()">↻ Обновить</button>
+</div>
 
-  <main class="board">
+<main class="board">
+ <div class="board-head">
+  <span id="boardTitle">ПРИЛЁТЫ</span>
+  <small id="boardDate"></small>
+ </div>
+ <div id="flightList" class="message">Загружаем рейсы...</div>
+</main>
 
-    <div class="board-head">
-
-      <span id="boardTitle">ПРИЛЁТЫ</span>
-
-      <small id="boardDate"></small>
-
-    </div>
-
-    <div class="empty">
-
-      <div class="empty-icon">✈</div>
-
-      <h2>Данные пока не подключены</h2>
-
-      <p>Здесь появятся реальные рейсы аэропорта Пулково после подключения источника расписания. Демонстрационные данные не используются.</p>
-
-    </div>
-
-  </main>
-
-  <footer class="footer">
-
-    <span>PULKOVO RADAR</span>
-
-    <span>Информационное табло · LED</span>
-
-  </footer>
-
+<footer class="footer">
+ <span>PULKOVO RADAR</span>
+ <span id="updated">Данные: Tablo API · LED</span>
+</footer>
 </div>
 
 <script>
+const API="https://pulkovo-radar-led-api.evgeny55komolov.workers.dev";
+const TZ="Europe/Moscow";
+let currentType="arrival";
+let flights=[];
+let lastUpdated=null;
 
-let currentType = "arrivals";
+const $=id=>document.getElementById(id);
 
-const dateInput = document.getElementById("date");
+function moscowDate(){
+ const parts=new Intl.DateTimeFormat("en-CA",{
+  timeZone:TZ,year:"numeric",month:"2-digit",day:"2-digit"
+ }).formatToParts(new Date());
+ const get=t=>parts.find(p=>p.type===t).value;
+ return `${get("year")}-${get("month")}-${get("day")}`;
+}
 
-const today = new Date();
+$("date").value=moscowDate();
 
-const localDate = [
+function formatTime(value){
+ if(!value)return "—";
+ const d=new Date(value);
+ if(Number.isNaN(d.getTime()))return "—";
+ return new Intl.DateTimeFormat("ru-RU",{
+  timeZone:TZ,hour:"2-digit",minute:"2-digit",hour12:false
+ }).format(d);
+}
 
-  today.getFullYear(),
+function formatDate(value){
+ if(!value)return "";
+ const d=new Date(value);
+ if(Number.isNaN(d.getTime()))return "";
+ return new Intl.DateTimeFormat("ru-RU",{
+  timeZone:TZ,day:"2-digit",month:"2-digit"
+ }).format(d);
+}
 
-  String(today.getMonth()+1).padStart(2,"0"),
+function escapeHtml(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
 
-  String(today.getDate()).padStart(2,"0")
-
-].join("-");
-
-dateInput.value = localDate;
+function statusInfo(status){
+ const map={
+  SCHEDULED:["По расписанию",""],
+  DELAYED:["Задержан","delayed"],
+  LANDED:["Прибыл","landed"],
+  DEPARTED:["Вылетел","landed"],
+  CANCELLED:["Отменён","cancelled"],
+  UNKNOWN:["Статус неизвестен",""]
+ };
+ return map[status]||[status||"Статус неизвестен",""];
+}
 
 function setType(type){
-
-  currentType = type;
-
-  document.getElementById("arrivals").classList.toggle("active",type==="arrivals");
-
-  document.getElementById("departures").classList.toggle("active",type==="departures");
-
-  document.getElementById("boardTitle").textContent =
-
-    type==="arrivals" ? "ПРИЛЁТЫ" : "ВЫЛЕТЫ";
-
+ currentType=type;
+ $("arrivals").classList.toggle("active",type==="arrival");
+ $("departures").classList.toggle("active",type==="departure");
+ $("boardTitle").textContent=type==="arrival"?"ПРИЛЁТЫ":"ВЫЛЕТЫ";
+ loadFlights();
 }
 
-function updateDate(){
+function render(){
+ const query=$("search").value.trim().toLowerCase();
+ const filtered=flights.filter(f=>{
+  const city=currentType==="arrival"?f.city_departure:f.city_arrival;
+  return !query||
+   String(f.name||"").toLowerCase().includes(query)||
+   String(city||"").toLowerCase().includes(query)||
+   String(currentType==="arrival"?f.city_departure_code:f.city_arrival_code||"").toLowerCase().includes(query);
+ });
 
-  const value = dateInput.value;
+ filtered.sort((a,b)=>{
+  const field=currentType==="arrival"?"date_arrival_plan":"date_departure_plan";
+  return new Date(a[field]||0)-new Date(b[field]||0);
+ });
 
-  if(!value){
+ if(!filtered.length){
+  $("flightList").innerHTML=`
+   <div class="empty">
+    <div class="empty-icon">✈</div>
+    <h2>${flights.length?"Ничего не найдено":"Рейсов нет"}</h2>
+    <p>${flights.length?"Попробуйте изменить поисковый запрос.":"На выбранную дату данные о рейсах отсутствуют."}</p>
+   </div>`;
+  return;
+ }
 
-    document.getElementById("boardDate").textContent = "";
-
-    return;
-
-  }
-
-  const parts = value.split("-");
-
-  document.getElementById("boardDate").textContent =
-
-    parts[2]+"."+parts[1]+"."+parts[0];
-
+ $("flightList").innerHTML=filtered.map(f=>{
+  const arrival=currentType==="arrival";
+  const city=arrival?f.city_departure:f.city_arrival;
+  const code=arrival?f.city_departure_code:f.city_arrival_code;
+  const plan=arrival?f.date_arrival_plan:f.date_departure_plan;
+  const estimate=arrival?f.date_arrival_fact:f.date_departure_fact;
+  const landed=f.status==="LANDED"||f.status==="DEPARTED";
+  const [label,cls]=statusInfo(f.status);
+  const aircraft=f.aircraftType?.name||f.aircraftType?.icao_code||"";
+  return `
+   <article class="flight">
+    <div class="flight-top">
+     <div>
+      <div class="flight-name">${escapeHtml(f.name||"Рейс")}</div>
+      <div class="flight-city">${escapeHtml(city||"Направление не указано")}</div>
+      <div class="flight-code">${escapeHtml(code||"")}</div>
+     </div>
+     <span class="status ${cls}">${label}</span>
+    </div>
+    <div class="flight-times">
+     <div class="time-box">
+      <div class="time-label">ПЛАН</div>
+      <div class="time-value">${formatTime(plan)}</div>
+     </div>
+     <div class="time-box">
+      <div class="time-label">${landed?"ФАКТ":"РАСЧЁТНОЕ"}</div>
+      <div class="time-value">${formatTime(estimate)}</div>
+     </div>
+     <div class="time-box">
+      <div class="time-label">РАЗНИЦА</div>
+      <div class="time-value">${difference(plan,estimate)}</div>
+     </div>
+    </div>
+    <div class="flight-extra">${escapeHtml(aircraft)}${f.terminal?" · Терминал "+escapeHtml(f.terminal):""}</div>
+   </article>`;
+ }).join("");
 }
 
-function refreshBoard(){
-
-  const button = document.querySelector(".refresh");
-
-  button.textContent = "↻ Обновлено";
-
-  updateDate();
-
-  setTimeout(()=>button.textContent="↻ Обновить",1200);
-
+function difference(plan,estimate){
+ if(!plan||!estimate)return "—";
+ const mins=Math.round((new Date(estimate)-new Date(plan))/60000);
+ if(!mins)return "0 мин";
+ return (mins>0?"+":"")+mins+" мин";
 }
 
-dateInput.addEventListener("change",updateDate);
+async function loadFlights(){
+ const button=$("refresh");
+ button.disabled=true;
+ button.textContent="Загрузка...";
+ $("sourceStatus").textContent="Получаем данные Tablo API...";
+ $("flightList").innerHTML='<div class="message">Загружаем реальные рейсы...</div>';
 
-updateDate();
+ const date=$("date").value;
+ if(!date){
+  $("flightList").innerHTML='<div class="message">Выберите дату.</div>';
+  button.disabled=false;button.textContent="↻ Обновить";return;
+ }
 
+ $("boardDate").textContent=formatDate(date+"T12:00:00Z");
+
+ try{
+  const url=`${API}/?type=${currentType}&date=${encodeURIComponent(date)}`;
+  const response=await fetch(url,{method:"GET"});
+  if(!response.ok)throw new Error("Ошибка сервера: "+response.status);
+  const result=await response.json();
+  if(!Array.isArray(result.data))throw new Error(result.error||"Неожиданный формат данных");
+
+  flights=result.data;
+  lastUpdated=new Date();
+  $("sourceStatus").textContent="Источник данных подключён";
+  $("updated").textContent="Обновлено: "+formatTime(lastUpdated.toISOString())+" · Москва";
+  render();
+ }catch(error){
+  $("sourceStatus").textContent="Ошибка загрузки";
+  $("flightList").innerHTML=`
+   <div class="empty">
+    <div class="empty-icon">!</div>
+    <h2>Не удалось загрузить рейсы</h2>
+    <p>${escapeHtml(error.message)}. Проверьте соединение и попробуйте обновить.</p>
+   </div>`;
+ }finally{
+  button.disabled=false;
+  button.textContent="↻ Обновить";
+ }
+}
+
+$("search").addEventListener("input",render);
+$("date").addEventListener("change",loadFlights);
+loadFlights();
 </script>
-
 </body>
-
 </html>
